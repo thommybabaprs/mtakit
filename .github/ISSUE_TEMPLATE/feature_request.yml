@@ -1,0 +1,20 @@
+name: Feature or new rule
+description: Suggest a check or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The mistake it should catch
+      description: What goes wrong today, ideally with a real example.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What mtakit should report
+  - type: textarea
+    id: example
+    attributes:
+      label: Example code
+      render: lua

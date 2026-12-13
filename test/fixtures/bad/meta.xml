@@ -1,0 +1,12 @@
+<meta>
+    <min_mta_version server="1.6" />
+    <script src="server.lua" type="server" />
+    <script src="server.lua" type="server" />
+    <script src="Client/GUI.lua" type="client" />
+    <script src="missing.lua" type="client" />
+    <script src="weird.lua" type="clientside" />
+    <script src="../outside.lua" />
+    <file />
+    <export function="secret" />
+    <export function="nowhere" type="client" />
+</meta>

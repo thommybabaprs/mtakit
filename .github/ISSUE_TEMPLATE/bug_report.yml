@@ -1,0 +1,35 @@
+name: Bug report
+description: mtakit crashes, gives a wrong message, or misses a real problem.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran and the output you got.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest meta.xml and Lua that reproduce it
+      render: xml
+  - type: input
+    id: version
+    attributes:
+      label: mtakit version
+      placeholder: mtakit --version
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and Node.js version
+      placeholder: Windows 11, Node 20.11

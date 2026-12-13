@@ -1,0 +1,46 @@
+{
+  "name": "mtakit",
+  "version": "0.1.0",
+  "description": "Static checks for MTA:SA resources: meta.xml validation, missing or wrongly-cased files, and client/server function misuse.",
+  "keywords": [
+    "mta",
+    "mtasa",
+    "multi-theft-auto",
+    "lua",
+    "linter",
+    "meta.xml",
+    "gta-sa"
+  ],
+  "license": "MIT",
+  "author": "thommybabaprs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thommybabaprs/mtakit.git"
+  },
+  "bugs": "https://github.com/thommybabaprs/mtakit/issues",
+  "homepage": "https://github.com/thommybabaprs/mtakit#readme",
+  "type": "module",
+  "bin": {
+    "mtakit": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node scripts/test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}

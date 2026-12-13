@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<meta>
+    <info author="mtakit" type="script" name="Good resource" version="1.0.0" />
+    <min_mta_version server="1.6.0" client="1.6.0-9.22204" />
+    <oop>true</oop>
+
+    <script src="server/main.lua" type="server" />
+    <script src="client/[!_]*.lua" type="client" cache="false" />
+    <script src="shared/util.lua" type="shared" />
+    <file src="images/logo.png" />
+
+    <export function="getScore" type="server" />
+    <export function="formatMoney" type="shared" />
+    <export function="getTopScore" type="server" />
+    <export function="getRootElement" type="server" />
+    <!-- <script src="old/disabled.lua" type="server" /> -->
+</meta>

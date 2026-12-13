@@ -1,0 +1,43 @@
+name: mtakit
+description: Check MTA:SA resources for broken meta.xml files and client/server function misuse.
+author: thommybabaprs
+branding:
+  icon: check-square
+  color: orange
+
+inputs:
+  path:
+    description: Folder to check (a resource, a category folder or a whole server).
+    required: false
+    default: "."
+  version:
+    description: mtakit version from npm.
+    required: false
+    default: "latest"
+  max-warnings:
+    description: Fail when there are more warnings than this. Empty means warnings never fail.
+    required: false
+    default: ""
+  config:
+    description: Path to a config file. Defaults to .mtakitrc.json when present.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - name: Run mtakit
+      shell: bash
+      env:
+        MTAKIT_PATH: ${{ inputs.path }}
+        MTAKIT_VERSION: ${{ inputs.version }}
+        MTAKIT_MAX_WARNINGS: ${{ inputs.max-warnings }}
+        MTAKIT_CONFIG: ${{ inputs.config }}
+      run: |
+        args=(check "$MTAKIT_PATH" --format github)
+        if [ -n "$MTAKIT_MAX_WARNINGS" ]; then args+=(--max-warnings "$MTAKIT_MAX_WARNINGS"); fi
+        if [ -n "$MTAKIT_CONFIG" ]; then args+=(--config "$MTAKIT_CONFIG"); fi
+        npx --yes "mtakit@$MTAKIT_VERSION" "${args[@]}"
