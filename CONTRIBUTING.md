@@ -37,4 +37,5 @@ its wiki page showing it exists on one side only.
 ## Releases
 
 Maintainers bump the version in `package.json`, move "Unreleased" in the changelog under the new
-version, and push a `vX.Y.Z` tag. The release workflow publishes to npm.
+version, and push a `vX.Y.Z` tag. The release workflow publishes to npm through trusted
+publishing, so no npm token is stored in the repository.
